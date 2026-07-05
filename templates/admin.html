@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Business Dashboard | Bricks & Mortar{% endblock %}
+
+{% block content %}
+<section class="bg-charcoal text-white py-14 px-5 sm:px-8">
+  <div class="max-w-7xl mx-auto">
+    <h1 class="font-display text-3xl sm:text-4xl font-extrabold">Business Dashboard</h1>
+    <p class="text-concrete/70 mt-2 max-w-xl">Estimates and orders captured on this device. This is a local prototype view — connect a backend to centralize this across devices.</p>
+  </div>
+</section>
+
+<section class="max-w-7xl mx-auto px-5 sm:px-8 py-12">
+  <div class="grid sm:grid-cols-3 gap-4 mb-10">
+    <div class="bg-white rounded-2xl p-5 border border-charcoal/5">
+      <p class="text-xs uppercase tracking-wide text-charcoal/40 font-semibold">Estimates Requested</p>
+      <p id="statEstimates" class="font-display font-extrabold text-3xl mt-1">0</p>
+    </div>
+    <div class="bg-white rounded-2xl p-5 border border-charcoal/5">
+      <p class="text-xs uppercase tracking-wide text-charcoal/40 font-semibold">Orders Placed</p>
+      <p id="statOrders" class="font-display font-extrabold text-3xl mt-1">0</p>
+    </div>
+    <div class="bg-white rounded-2xl p-5 border border-charcoal/5">
+      <p class="text-xs uppercase tracking-wide text-charcoal/40 font-semibold">Order Value (Total)</p>
+      <p id="statOrderValue" class="font-display font-extrabold text-3xl mt-1">₹0</p>
+    </div>
+  </div>
+
+  <div class="flex items-center justify-between mb-4">
+    <h2 class="font-display font-bold text-xl">Orders</h2>
+    <button id="clearOrders" class="text-xs text-brick font-medium hover:underline">Clear orders</button>
+  </div>
+  <div class="overflow-x-auto bg-white rounded-2xl border border-charcoal/5 mb-12">
+    <table class="w-full text-sm">
+      <thead class="bg-concrete text-charcoal/50 text-xs uppercase tracking-wide">
+        <tr>
+          <th class="text-left px-4 py-3">Order ID</th>
+          <th class="text-left px-4 py-3">Customer</th>
+          <th class="text-left px-4 py-3">Phone</th>
+          <th class="text-left px-4 py-3">Address</th>
+          <th class="text-left px-4 py-3">Items</th>
+          <th class="text-right px-4 py-3">Total</th>
+          <th class="text-left px-4 py-3">When</th>
+        </tr>
+      </thead>
+      <tbody id="ordersBody"></tbody>
+    </table>
+    <p id="ordersEmpty" class="hidden text-center text-charcoal/40 text-sm py-10">No orders yet. Place one from the Order Materials page.</p>
+  </div>
+
+  <div class="flex items-center justify-between mb-4">
+    <h2 class="font-display font-bold text-xl">Estimates</h2>
+    <button id="clearEstimates" class="text-xs text-brick font-medium hover:underline">Clear estimates</button>
+  </div>
+  <div class="overflow-x-auto bg-white rounded-2xl border border-charcoal/5">
+    <table class="w-full text-sm">
+      <thead class="bg-concrete text-charcoal/50 text-xs uppercase tracking-wide">
+        <tr>
+          <th class="text-left px-4 py-3">Area (sqft)</th>
+          <th class="text-left px-4 py-3">Floors</th>
+          <th class="text-left px-4 py-3">Quality</th>
+          <th class="text-left px-4 py-3">Bricks</th>
+          <th class="text-left px-4 py-3">Cement</th>
+          <th class="text-left px-4 py-3">Steel</th>
+          <th class="text-right px-4 py-3">Estimate</th>
+          <th class="text-left px-4 py-3">When</th>
+        </tr>
+      </thead>
+      <tbody id="estimatesBody"></tbody>
+    </table>
+    <p id="estimatesEmpty" class="hidden text-center text-charcoal/40 text-sm py-10">No estimates yet. Try the Get Estimate page.</p>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pricing.js') }}"></script>
+<script src="{{ url_for('static', filename='js/leads.js') }}"></script>
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}

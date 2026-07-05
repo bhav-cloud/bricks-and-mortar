@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+{% block title %}Order Raw Materials | Bricks & Mortar{% endblock %}
+
+{% block content %}
+<section class="bg-charcoal text-white py-14 px-5 sm:px-8">
+  <div class="max-w-7xl mx-auto">
+    <h1 class="font-display text-3xl sm:text-4xl font-extrabold">Order Raw Materials</h1>
+    <p class="text-concrete/70 mt-2 max-w-xl">Pick your materials and quantity, tell us where to deliver — we'll take it from there.</p>
+  </div>
+</section>
+
+<section class="max-w-7xl mx-auto px-5 sm:px-8 py-12">
+
+  <div id="orderFormWrap" class="grid lg:grid-cols-3 gap-8 items-start">
+    <form id="orderForm" class="lg:col-span-2 space-y-8">
+
+      <!-- Materials -->
+      <div class="bg-white rounded-2xl p-6 border border-charcoal/5">
+        <h2 class="font-display font-bold text-lg mb-1">1. Select Materials &amp; Quantity</h2>
+        <p class="text-sm text-charcoal/50 mb-5">Toggle a material on, choose a brand tier, and enter the quantity you need.</p>
+        <div id="materialLines" class="space-y-4"></div>
+      </div>
+
+      <!-- Address -->
+      <div class="bg-white rounded-2xl p-6 border border-charcoal/5">
+        <h2 class="font-display font-bold text-lg mb-4">2. Delivery Address</h2>
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div class="sm:col-span-2">
+            <label class="text-sm font-medium block mb-1.5">Address Line 1</label>
+            <input required id="addr1" type="text" placeholder="Plot / House no., Street" class="w-full border border-charcoal/15 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brick/40" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="text-sm font-medium block mb-1.5">Address Line 2 <span class="text-charcoal/35">(optional)</span></label>
+            <input id="addr2" type="text" placeholder="Landmark, area" class="w-full border border-charcoal/15 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brick/40" />
+          </div>
+          <div>
+            <label class="text-sm font-medium block mb-1.5">City</label>
+            <input required id="city" type="text" class="w-full border border-charcoal/15 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brick/40" />
+          </div>
+          <div>
+            <label class="text-sm font-medium block mb-1.5">State</label>
+            <input required id="state" type="text" class="w-full border border-charcoal/15 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brick/40" />
+          </div>
+          <div>
+            <label class="text-sm font-medium block mb-1.5">Pincode</label>
+            <input required id="pincode" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="6-digit pincode" class="w-full border border-charcoal/15 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brick/40" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Customer details -->
+      <div class="bg-white rounded-2xl p-6 border border-charcoal/5">
+        <h2 class="font-display font-bold text-lg mb-4">3. Your Details</h2>
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div>
+            <label class="text-sm font-medium block mb-1.5">Full Name</label>
+            <input required id="custName" type="text" placeholder="Your name" class="w-full border border-charcoal/15 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brick/40" />
+          </div>
+          <div>
+            <label class="text-sm font-medium block mb-1.5">Phone Number</label>
+            <input required id="custPhone" type="tel" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" class="w-full border border-charcoal/15 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brick/40" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="text-sm font-medium block mb-1.5">Email <span class="text-charcoal/35">(optional)</span></label>
+            <input id="custEmail" type="email" placeholder="you@example.com" class="w-full border border-charcoal/15 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brick/40" />
+          </div>
+        </div>
+      </div>
+
+      <p id="orderError" class="hidden text-sm text-brick font-medium">Please select at least one material and quantity before placing your order.</p>
+
+      <button type="submit" class="btn-primary w-full sm:w-auto font-semibold px-8 py-3.5 rounded-xl text-base">
+        Place Order →
+      </button>
+    </form>
+
+    <!-- Order summary -->
+    <aside class="lg:sticky lg:top-24">
+      <div class="bg-charcoal text-white rounded-2xl p-6">
+        <p class="text-xs uppercase tracking-wide text-concrete/50 font-semibold mb-4">Order Summary</p>
+        <div id="summaryLines" class="space-y-2.5 text-sm">
+          <p class="text-concrete/40 text-sm">No materials selected yet.</p>
+        </div>
+        <div class="h-px bg-white/10 my-4"></div>
+        <div class="space-y-2 text-sm">
+          <div class="flex justify-between"><span class="text-concrete/60">Subtotal</span><span id="sumSubtotal">₹0</span></div>
+          <div class="flex justify-between"><span class="text-concrete/60">Delivery fee</span><span id="sumDelivery">₹0</span></div>
+          <div class="flex justify-between"><span class="text-concrete/60">GST (18%)</span><span id="sumGst">₹0</span></div>
+        </div>
+        <div class="h-px bg-white/10 my-4"></div>
+        <div class="flex justify-between items-baseline">
+          <span class="font-semibold">Grand Total</span>
+          <span id="sumTotal" class="font-display font-extrabold text-2xl text-safety">₹0</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Confirmation -->
+  <div id="orderConfirmation" class="hidden max-w-2xl mx-auto text-center py-16">
+    <div class="w-16 h-16 rounded-full bg-safety/15 flex items-center justify-center mx-auto mb-6">
+      <svg width="30" height="30" fill="none" stroke="#b5432a" stroke-width="2"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <h2 class="font-display text-3xl font-bold mb-3">Order Placed!</h2>
+    <p class="text-charcoal/60 mb-1">Order ID <span id="confOrderId" class="font-semibold text-brick"></span></p>
+    <p class="text-charcoal/60 mb-8">We'll call <span id="confPhone" class="font-medium"></span> shortly to confirm delivery details.</p>
+    <div class="bg-white border border-charcoal/10 rounded-2xl p-6 text-left mb-8">
+      <div id="confSummary" class="space-y-2 text-sm"></div>
+      <div class="h-px bg-charcoal/10 my-3"></div>
+      <div class="flex justify-between font-semibold"><span>Total Paid on Delivery</span><span id="confTotal"></span></div>
+    </div>
+    <a href="{{ url_for('home') }}" class="btn-primary inline-block font-semibold px-6 py-3 rounded-xl text-sm">Back to Home</a>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pricing.js') }}"></script>
+<script src="{{ url_for('static', filename='js/leads.js') }}"></script>
+<script src="{{ url_for('static', filename='js/order.js') }}"></script>
+{% endblock %}

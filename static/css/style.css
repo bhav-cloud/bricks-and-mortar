@@ -1,0 +1,117 @@
+:root {
+  --brick: #b5432a;
+  --brick-dark: #8f3320;
+  --brick-light: #d9603f;
+  --charcoal: #211d1a;
+  --charcoal-soft: #322c27;
+  --concrete: #f2ede4;
+  --concrete-dark: #e2dace;
+  --safety: #f4b400;
+  --ink: #2b2521;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  background-color: var(--concrete);
+  color: var(--ink);
+}
+
+.font-display {
+  font-family: "Sora", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Brick pattern texture used on hero + section dividers */
+.brick-pattern {
+  background-color: var(--charcoal);
+  background-image:
+    linear-gradient(335deg, rgba(255,255,255,0.035) 23px, transparent 23px),
+    linear-gradient(155deg, rgba(255,255,255,0.035) 23px, transparent 23px),
+    linear-gradient(335deg, rgba(255,255,255,0.035) 23px, transparent 23px),
+    linear-gradient(155deg, rgba(255,255,255,0.035) 23px, transparent 23px);
+  background-size: 58px 58px;
+  background-position: 0 2px, 4px 35px, 29px 31px, 34px 6px;
+}
+
+.brick-pattern-light {
+  background-color: var(--concrete-dark);
+  background-image:
+    linear-gradient(335deg, rgba(0,0,0,0.04) 23px, transparent 23px),
+    linear-gradient(155deg, rgba(0,0,0,0.04) 23px, transparent 23px),
+    linear-gradient(335deg, rgba(0,0,0,0.04) 23px, transparent 23px),
+    linear-gradient(155deg, rgba(0,0,0,0.04) 23px, transparent 23px);
+  background-size: 58px 58px;
+  background-position: 0 2px, 4px 35px, 29px 31px, 34px 6px;
+}
+
+.diagonal-strip {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--safety),
+    var(--safety) 22px,
+    var(--charcoal) 22px,
+    var(--charcoal) 44px
+  );
+}
+
+.btn-primary {
+  background-color: var(--brick);
+  color: #fff;
+  transition: background-color .15s ease, transform .15s ease;
+}
+.btn-primary:hover { background-color: var(--brick-dark); transform: translateY(-1px); }
+
+.btn-accent {
+  background-color: var(--safety);
+  color: var(--charcoal);
+  transition: filter .15s ease, transform .15s ease;
+}
+.btn-accent:hover { filter: brightness(0.95); transform: translateY(-1px); }
+
+.card-hover {
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 30px -12px rgba(33, 29, 26, 0.25);
+}
+
+.upload-zone {
+  border: 2px dashed #c9beac;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.upload-zone.dragover, .upload-zone:hover {
+  border-color: var(--brick);
+  background-color: #fbf4ee;
+}
+
+.tier-card input:checked + label {
+  border-color: var(--brick);
+  background-color: #fbf1ec;
+  box-shadow: 0 0 0 2px var(--brick);
+}
+
+.nav-link.active {
+  color: var(--brick);
+  font-weight: 600;
+}
+
+::-webkit-scrollbar { height: 8px; width: 8px; }
+::-webkit-scrollbar-thumb { background: #c9beac; border-radius: 4px; }
+
+.animate-fade-up {
+  animation: fadeUp .5s ease both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.toast {
+  animation: toastIn .25s ease both;
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(10px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
