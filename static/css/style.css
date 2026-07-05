@@ -1,13 +1,14 @@
 :root {
-  --brick: #b5432a;
-  --brick-dark: #8f3320;
-  --brick-light: #d9603f;
-  --charcoal: #211d1a;
-  --charcoal-soft: #322c27;
+  --brick: #c1531f;
+  --brick-dark: #9c4118;
+  --brick-light: #e0722f;
+  --charcoal: #241f1b;
+  --charcoal-soft: #362f29;
   --concrete: #f2ede4;
   --concrete-dark: #e2dace;
-  --safety: #f4b400;
-  --ink: #2b2521;
+  --steel: #9aa0a6;
+  --steel-light: #c3c8cc;
+  --ink: #241f1b;
 }
 
 * { box-sizing: border-box; }
@@ -45,16 +46,6 @@ body {
   background-position: 0 2px, 4px 35px, 29px 31px, 34px 6px;
 }
 
-.diagonal-strip {
-  background: repeating-linear-gradient(
-    -45deg,
-    var(--safety),
-    var(--safety) 22px,
-    var(--charcoal) 22px,
-    var(--charcoal) 44px
-  );
-}
-
 .btn-primary {
   background-color: var(--brick);
   color: #fff;
@@ -63,11 +54,11 @@ body {
 .btn-primary:hover { background-color: var(--brick-dark); transform: translateY(-1px); }
 
 .btn-accent {
-  background-color: var(--safety);
+  background-color: #fff;
   color: var(--charcoal);
-  transition: filter .15s ease, transform .15s ease;
+  transition: background-color .15s ease, transform .15s ease;
 }
-.btn-accent:hover { filter: brightness(0.95); transform: translateY(-1px); }
+.btn-accent:hover { background-color: var(--concrete-dark); transform: translateY(-1px); }
 
 .card-hover {
   transition: transform .18s ease, box-shadow .18s ease;
